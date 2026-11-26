@@ -130,6 +130,12 @@ for (const employeeRange of EMPLOYEE_RANGES) test(`accepts employee range ${empl
   assert.equal(response.status, 201);
 });
 
+test("accepts legacy employee range during rollout", async () => {
+  const ctx = makeTestContext();
+  const response = await postRegistration(ctx, defaultPayload({ employee_range: "1-9" }));
+  assert.equal(response.status, 201);
+});
+
 test("rejects inactive CNPJ and creates no reservation", async () => {
   const registryClient = { async checkCnpj() { return { found: true, active: false, status: "INATIVA" }; } };
   const ctx = makeTestContext({ registryClient });

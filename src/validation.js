@@ -15,14 +15,15 @@ const ATTRIBUTION_KEYS = Object.freeze([
 ]);
 const ATTRIBUTION_TOUCH_KEYS = new Set([...ATTRIBUTION_KEYS, "captured_at", "landing_page"]);
 export const EMPLOYEE_RANGES = Object.freeze([
-  "1-9",
+  "1-4",
+  "5-9",
   "10-29",
   "30-49",
   "50-99",
   "100-249",
   "250+",
 ]);
-const EMPLOYEE_RANGE_SET = new Set(EMPLOYEE_RANGES);
+const EMPLOYEE_RANGE_SET = new Set([...EMPLOYEE_RANGES, "1-9"]);
 
 export function normalizeEmail(value) {
   if (typeof value !== "string" || value.length > MAX_EMAIL) throw new AppError("invalid_email", 422);
